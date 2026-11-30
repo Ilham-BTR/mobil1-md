@@ -3662,7 +3662,7 @@ function VisitsTab({ visits, mds, bengkels, kotas, distributors, regions, onOpen
       if (filters.sampai && v.visit_date > filters.sampai) return false;
       if (normalizedSearch && !visitSearchIndex.get(v.id)?.includes(normalizedSearch)) return false;
       return true;
-    });
+    }).sort((a, b) => (b.created_at || b.visit_date).localeCompare(a.created_at || a.visit_date));
   }, [visits, filters, bengkelById, kotaById, normalizedSearch, visitSearchIndex]);
 
   const availableMonths = useMemo(() => {
