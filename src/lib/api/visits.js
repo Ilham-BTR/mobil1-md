@@ -91,6 +91,57 @@ export async function fetchVisitsDelta({ since, mdId } = {}) {
   }
 }
 
+// ---- Cache visit admin (egress): IndexedDB + delta + cek jumlah -----------------
+// Daftar visit penuh = query terberat (~124KB gz per 1000 baris, makin besar tiap
+// bulan) dan dulu ditarik TIAP admin buka app. Sekarang: load berikutnya cukup
+// delta (updated_at > lastSync). Hapus tak terlihat di delta -> dicek lewat
+// count (HEAD, tanpa body); beda jumlah = tarik penuh. Full refresh paksa > 24 jam.
+const VISIT_CACHE_TTL_MS = 24 * 3600 * 1000;
+export const visitCacheKey = (userId) => 'visits:' + userId;
+
+const byVisitDateDesc = (a, b) => b.visit_date.localeCompare(a.visit_date) || b.id.localeCompare(a.id);
+
+export function mergeVisits(rows, delta) {
+  const map = new Map(rows.map(v => [v.id, v]));
+  for (const v of delta) map.set(v.id, v);
+  return [...map.values()].sort(byVisitDateDesc);
+}
+
+export function latestUpdatedAt(rows, since = null) {
+  let last = since;
+  for (const v of rows) if (v.updated_at && (!last || v.updated_at > last)) last = v.updated_at;
+  return last;
+}
+
+export async function fetchVisitsCached({ userId, onPage, onError } = {}) {
+  if (MOCK_MODE || !userId) return fetchVisitsProgressive({ onPage, onError });
+  const key = visitCacheKey(userId);
+  const { kvGet, kvSet } = await import('../kvCache');
+  const cached = await kvGet(key);
+  const fresh = cached && Array.isArray(cached.rows) && cached.lastSync
+    && Date.now() - (cached.savedAt || 0) < VISIT_CACHE_TTL_MS;
+
+  const full = async () => {
+    const rows = await fetchVisitsProgressive({ onPage, onError });
+    kvSet(key, { rows, lastSync: latestUpdatedAt(rows), savedAt: Date.now() });
+    return rows;
+  };
+  if (!fresh) return full();
+
+  try {
+    const delta = await fetchVisitsDelta({ since: cached.lastSync });
+    const rows = mergeVisits(cached.rows, delta);
+    const { count, error } = await supabase.from('visit_list').select('id', { count: 'exact', head: true });
+    if (error || count !== rows.length) return full();  // ada yang dihapus / scope RLS berubah
+    if (delta.length) kvSet(key, { rows, lastSync: latestUpdatedAt(delta, cached.lastSync), savedAt: cached.savedAt });
+    onPage?.(rows, { offset: 0, firstPage: true, done: true });
+    return rows;
+  } catch (e) {
+    console.warn('Cache visit gagal, fallback full fetch:', e?.message);
+    return full();
+  }
+}
+
 /**
  * 1 visit LENGKAP (termasuk URL foto) — dipanggil saat modal detail dibuka.
  */

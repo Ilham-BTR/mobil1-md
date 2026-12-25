@@ -38,6 +38,12 @@ export async function signOut() {
     localStorage.removeItem('mock_user_id');
     return;
   }
+  // Hapus cache visit user ini (IndexedDB) supaya tak tertinggal di HP/PC bersama.
+  try {
+    const { data } = await supabase.auth.getSession();
+    const uid = data?.session?.user?.id;
+    if (uid) await (await import('../kvCache')).kvDel('visits:' + uid);
+  } catch { /* best-effort */ }
   await supabase.auth.signOut();
 }
 

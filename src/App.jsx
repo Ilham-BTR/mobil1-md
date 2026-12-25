@@ -3440,7 +3440,8 @@ function AdminView({ profile }) {
     setVisitLoadComplete(false);
 
     Promise.all([
-      api.fetchVisitsProgressive({
+      api.fetchVisitsCached({
+        userId: profile?.id,
         onPage: (page, { firstPage }) => {
           if (!isCurrent()) return;
           setVisits(previous => firstPage ? page : [...previous, ...page]);

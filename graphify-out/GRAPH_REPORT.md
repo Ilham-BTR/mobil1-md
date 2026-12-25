@@ -1,22 +1,22 @@
 # Graph Report - Mobil1  (2026-12-25)
 
 ## Corpus Check
-- 127 files · ~1,099,402 words
+- 131 files · ~1,131,849 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3219 nodes · 5383 edges · 203 communities (187 shown, 16 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 259 edges (avg confidence: 0.85)
+- 3336 nodes · 5562 edges · 219 communities (203 shown, 16 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 260 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eff17b65`
+- Built from commit: `9cecfb29`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - App.jsx
-- visits.js
+- api/auth.js
 - master.js
 - setup_fresh.sql
 - generate-seed.mjs
@@ -81,7 +81,7 @@
 - dependencies
 - dependencies
 - indexOf
-- iterableEquality
+- equals
 - match
 - "node_modules/tslib/tslib.es6.mjs"
 - format
@@ -199,6 +199,21 @@
 - react
 - react-dom
 - vitest
+- visits-cache-before-20261225-124411/App.jsx
+- requireLib
+- "node_modules/@supabase/auth-js/dist/main/lib/webauthn.js"
+- catch
+- normalizeDiffOptions
+- monthLabel
+- localDateStr
+- visits-cache-before-20261225-124411/visits.js
+- toJSON
+- iterableEquality
+- src/lib/storage.js
+- printDiffOrStringify
+- VisitDetailModal
+- useBackDismiss
+- useTabBackButton
 
 ## God Nodes (most connected - your core abstractions)
 1. `toString()` - 43 edges
@@ -233,19 +248,19 @@
 - **Region-Kota-Bengkel-Visit Data Hierarchy** — prd_entity_regions, prd_entity_bengkels, prd_entity_distributors, prd_entity_visits [EXTRACTED 1.00]
 - **Presigned Photo Upload Pipeline** — readme_lib_storage, prd_edge_function_get_upload_url, readme_s3_object_storage, prd_backblaze_b2 [EXTRACTED 1.00]
 
-## Communities (203 total, 16 thin omitted)
+## Communities (219 total, 16 thin omitted)
 
 ### Community 0 - "App.jsx"
 Cohesion: 0.04
 Nodes (25): AdminView(), ALL_SUBTYPES, App(), BENGKEL_ICON, BLUE_PIN_ICON, COLUMN_ALIASES, EXPORT_PHOTO_HEADER, EXPORT_PHOTO_SKIP (+17 more)
 
-### Community 1 - "visits.js"
-Cohesion: 0.13
+### Community 1 - "api/auth.js"
+Cohesion: 0.14
 Nodes (7): MOCK_DATA, attachEgressMeter(), countCall(), counts, endpointLabel(), MOCK_MODE, supabase
 
 ### Community 2 - "master.js"
-Cohesion: 0.21
-Nodes (18): addMaster(), bulkAddBengkels(), bulkAddMaster(), bulkCreateMDs(), bustMasterCache(), cachedMaster(), deleteMaster(), deleteMd() (+10 more)
+Cohesion: 0.18
+Nodes (21): addMaster(), bengkelCacheKey(), bulkAddBengkels(), bulkAddMaster(), bulkCreateMDs(), bustMasterCache(), cachedMaster(), deleteMaster() (+13 more)
 
 ### Community 3 - "setup_fresh.sql"
 Cohesion: 0.12
@@ -265,7 +280,7 @@ Nodes (9): laporan_visit, bengkels, distributors, kotas, profiles, regions, visi
 
 ### Community 7 - ".test.js"
 Cohesion: 0.01
-Nodes (72): RFC-6749, advanceTimersByTimeAsync(), advanceTimersToNextFrame(), advanceTimersToNextTimer(), advanceTimersToNextTimerAsync(), assert2(), attachEgressMeter(), _checkFakeTimers() (+64 more)
+Nodes (62): RFC-6749, advanceTimersByTimeAsync(), advanceTimersToNextFrame(), advanceTimersToNextTimer(), advanceTimersToNextTimerAsync(), assert2(), _checkFakeTimers(), createNamespace() (+54 more)
 
 ### Community 8 - "import-visits.mjs"
 Cohesion: 0.11
@@ -324,8 +339,8 @@ Cohesion: 0.25
 Nodes (7): cfg, CONFLICT, __dirname, dryRun, onlyArg, payload, supabase
 
 ### Community 22 - "withGlobal"
-Cohesion: 0.06
-Nodes (57): require_function(), requireArray(), requireCalledInOrder(), checkAdjacentCalls(), hasCallsLeft(), requireClassName(), requireCopyPrototypeMethods(), requireEvery() (+49 more)
+Cohesion: 0.12
+Nodes (33): withGlobal(), addTimer(), callTimer(), checkIsNearInfiniteLimit(), clearTimer(), compareTimers(), createClock(), doRun() (+25 more)
 
 ### Community 23 - "visit_details"
 Cohesion: 0.25
@@ -345,7 +360,7 @@ Nodes (7): index.html (App Entry Point), src/main.jsx (React Entry Script), src/
 
 ### Community 27 - "toString"
 Cohesion: 0.05
-Nodes (57): applyTransformOptsToQuery(), buildUrl(), catch(), copy(), createFetchApi(), createIndex(), createSignedUploadUrl(), createSignedUrl() (+49 more)
+Nodes (62): applyTransformOptsToQuery(), buildUrl(), copy(), createIndex(), createSignedUploadUrl(), createSignedUrl(), createSignedUrls(), _defineProperty2() (+54 more)
 
 ### Community 28 - "list-r2-lost-photos.mjs"
 Cohesion: 0.33
@@ -389,7 +404,7 @@ Nodes (23): ALL_SUBTYPES, BENGKEL_ICON, BLUE_PIN_ICON, COLUMN_ALIASES, EXPORT_PH
 
 ### Community 38 - "assert"
 Cohesion: 0.05
-Nodes (57): a(), assert(), assertAbove(), assertBelow(), assertChanges(), assertDecreases(), assertDelta(), assertEql() (+49 more)
+Nodes (58): a(), assert(), assertAbove(), assertBelow(), assertChanges(), assertDecreases(), assertDelta(), assertEql() (+50 more)
 
 ### Community 44 - "admin-blank-before-20261017-103500/App.jsx"
 Cohesion: 0.04
@@ -444,16 +459,16 @@ Cohesion: 0.04
 Nodes (21): ALL_SUBTYPES, BENGKEL_ICON, BLUE_PIN_ICON, COLUMN_ALIASES, EXPORT_PHOTO_HEADER, EXPORT_PHOTO_SKIP, ID_MONTHS, INDONESIA_CENTER (+13 more)
 
 ### Community 74 - "createSuiteCollector"
-Cohesion: 0.05
-Nodes (44): collectTask(), create(), createBucket(), createChainable(), createSuite(), suiteFn(), createSuiteCollector(), addHook() (+36 more)
+Cohesion: 0.06
+Nodes (44): attachEgressMeter(), clear(), collectTask(), createBucket(), createChainable(), createSuite(), suiteFn(), createSuiteCollector() (+36 more)
 
 ### Community 75 - "diff"
-Cohesion: 0.07
-Nodes (46): compareObjects(), comparePrimitive(), countChanges(), diff(), diffLinesRaw(), diffLinesUnified(), diffLinesUnified2(), diffStrings() (+38 more)
+Cohesion: 0.18
+Nodes (18): comparePrimitive(), diff(), formatCalls(), formatReturns(), getCustomEqualityTesters(), getMatcherContext(), getMatcherState(), getMatcherUtils() (+10 more)
 
 ### Community 76 - "inspect"
-Cohesion: 0.06
-Nodes (45): arrayFromSet(), assertIsMock(), escape(), format2(), formatTitle(), getSpy(), getUnserializableMessage(), inspect() (+37 more)
+Cohesion: 0.11
+Nodes (26): arrayFromSet(), assertIsMock(), getSpy(), inspect(), inspectArguments(), inspectArray(), inspectAttribute(), inspectClass() (+18 more)
 
 ### Community 77 - "export-fix-before-20261017-072435/src/lib/visitExport.js"
 Cohesion: 0.08
@@ -469,11 +484,11 @@ Nodes (42): dependencies, browser-image-compression, leaflet, lucide-react, reac
 
 ### Community 80 - "indexOf"
 Cohesion: 0.07
-Nodes (41): addChainableMethod(), addLengthGuard(), addMethod(), addProperty(), an(), C(), C3(), createAssertionMessage() (+33 more)
+Nodes (40): addChainableMethod(), addLengthGuard(), addMethod(), addProperty(), an(), C(), C3(), createAssertionMessage() (+32 more)
 
-### Community 81 - "iterableEquality"
-Cohesion: 0.07
-Nodes (38): asymmetricMatch(), cloneRequestState(), createDefer(), delete(), eq(), equals(), getFixture(), getObjectKeys() (+30 more)
+### Community 81 - "equals"
+Cohesion: 0.22
+Nodes (13): asymmetricMatch(), eq(), equals(), getObjectKeys(), getObjectSubset(), getSnapshotClient(), hasPropertyInObject(), isA() (+5 more)
 
 ### Community 82 - "match"
 Cohesion: 0.07
@@ -500,16 +515,16 @@ Cohesion: 0.36
 Nodes (4): DashboardTab(), currentMonthKey(), aggregateVisitsByMd(), aggregateVisitTotals()
 
 ### Community 89 - "inspectList2"
-Cohesion: 0.09
-Nodes (28): arrayFromSet2(), escape2(), inspect3(), inspectArguments2(), inspectArray2(), inspectAttribute2(), inspectBigInt2(), inspectClass2() (+20 more)
+Cohesion: 0.11
+Nodes (25): arrayFromSet2(), escape2(), inspect3(), inspectArguments2(), inspectArray2(), inspectAttribute2(), inspectBigInt2(), inspectClass2() (+17 more)
 
 ### Community 90 - "createExpect"
 Cohesion: 0.09
 Nodes (26): addCustomEqualityTesters(), assertTypes(), clone(), collectOwnProperties(), createExpect(), assertions(), hasAssertions(), createExpectPoll() (+18 more)
 
 ### Community 91 - "sort"
-Cohesion: 0.12
-Nodes (25): deepEqual(), entriesEqual(), expectTypes(), extensiveDeepEqual(), extensiveDeepEqualByType(), generatorEqual(), getEnumerableKeys(), getEnumerableSymbols() (+17 more)
+Cohesion: 0.13
+Nodes (23): deepEqual(), entriesEqual(), expectTypes(), extensiveDeepEqual(), extensiveDeepEqualByType(), generatorEqual(), getEnumerableKeys(), getEnumerableSymbols() (+15 more)
 
 ### Community 92 - "import-ardiansyah.mjs"
 Cohesion: 0.11
@@ -548,8 +563,8 @@ Cohesion: 0.15
 Nodes (16): AbsenTab(), BengkelImportModal(), downloadBengkelTemplate(), downloadMasterTemplate(), __ensureModalListener(), localDateStr(), __lockBodyScroll(), MasterImportModal() (+8 more)
 
 ### Community 101 - "src/lib/api/attendance.js"
-Cohesion: 0.28
-Nodes (13): checkIn(), checkOut(), deleteAttendance(), fetchAttendances(), fetchAttendancesByMonth(), fetchAttendancesByRange(), fetchTodayAttendance(), mockAtt() (+5 more)
+Cohesion: 0.42
+Nodes (8): checkIn(), checkOut(), deleteAttendance(), fetchAttendances(), fetchAttendancesByMonth(), fetchAttendancesByRange(), fetchTodayAttendance(), mockAtt()
 
 ### Community 102 - "monthLabel"
 Cohesion: 0.20
@@ -564,8 +579,8 @@ Cohesion: 0.20
 Nodes (15): AbsenHistory(), AdminAbsenTab(), CoverageTab(), DashboardTab(), excelDateSerial(), excelDateTimeSerial(), exportVisitsXlsx(), fmtAbsenTime() (+7 more)
 
 ### Community 105 - "src/lib/api/visits.js"
-Cohesion: 0.25
-Nodes (10): fetchAllPaged(), fetchPagedProgressively(), countPhotos(), createVisit(), fetchVisitFull(), fetchVisits(), fetchVisitsDelta(), fetchVisitsProgressive() (+2 more)
+Cohesion: 0.20
+Nodes (13): fetchAllPaged(), fetchPagedProgressively(), byVisitDateDesc(), countPhotos(), fetchVisitFull(), fetchVisits(), fetchVisitsCached(), fetchVisitsDelta() (+5 more)
 
 ### Community 106 - "parseUrl"
 Cohesion: 0.18
@@ -708,8 +723,8 @@ Cohesion: 0.25
 Nodes (8): Authentication Module, Demo Mode (Mock Data), Excel (.xlsx) Export, Leaflet / react-leaflet Maps, Passkey/WebAuthn Login, React 18 + Vite 5 + Tailwind Frontend, Supabase (Postgres + Auth), Edge Function webauthn
 
 ### Community 143 - "kvCache.js"
-Cohesion: 0.36
-Nodes (7): bengkelCacheKey(), fetchBengkels(), fetchBengkelsCached(), kvDel(), kvGet(), kvSet(), openKv()
+Cohesion: 0.53
+Nodes (5): signOut(), kvDel(), kvGet(), kvSet(), openKv()
 
 ### Community 144 - "joinAlignedDiffsNoExpand"
 Cohesion: 0.39
@@ -907,8 +922,68 @@ Nodes (3): AdminView(), MDView(), useTabBackButton()
 Cohesion: 0.67
 Nodes (3): AdminView(), MDView(), useTabBackButton()
 
+### Community 203 - "visits-cache-before-20261225-124411/App.jsx"
+Cohesion: 0.04
+Nodes (21): ALL_SUBTYPES, BENGKEL_ICON, BLUE_PIN_ICON, COLUMN_ALIASES, EXPORT_PHOTO_HEADER, EXPORT_PHOTO_SKIP, ID_MONTHS, INDONESIA_CENTER (+13 more)
+
+### Community 204 - "requireLib"
+Cohesion: 0.10
+Nodes (25): require_function(), requireArray(), requireCalledInOrder(), checkAdjacentCalls(), hasCallsLeft(), requireClassName(), requireCopyPrototypeMethods(), requireEvery() (+17 more)
+
+### Community 205 - ""node_modules/@supabase/auth-js/dist/main/lib/webauthn.js""
+Cohesion: 0.11
+Nodes (17): create(), "node_modules/@supabase/auth-js/dist/main/lib/fetch.js"(), _generateLinkResponse(), handleError2(), _handleRequest2(), hasSession(), _request(), _sessionResponse() (+9 more)
+
+### Community 206 - "catch"
+Cohesion: 0.11
+Nodes (19): catch(), cloneRequestState(), createDefer(), createFetchApi(), delete(), extractTraceContext(), getPromise(), getTraceHeaders() (+11 more)
+
+### Community 207 - "normalizeDiffOptions"
+Cohesion: 0.18
+Nodes (17): compareObjects(), countChanges(), diffLinesRaw(), diffLinesUnified(), diffLinesUnified2(), diffStringsUnified(), getCommonMessage(), getCompareKeys() (+9 more)
+
+### Community 208 - "monthLabel"
+Cohesion: 0.24
+Nodes (12): AbsenHistory(), AdminAbsenTab(), CoverageTab(), DashboardTab(), fmtAbsenTime(), fmtWorkDuration(), LeaderboardTab(), monthLabel() (+4 more)
+
+### Community 209 - "localDateStr"
+Cohesion: 0.20
+Nodes (10): AbsenTab(), BengkelImportModal(), downloadBengkelTemplate(), downloadMasterTemplate(), localDateStr(), MasterImportModal(), MasterTab(), MDDashboard() (+2 more)
+
+### Community 211 - "visits-cache-before-20261225-124411/visits.js"
+Cohesion: 0.29
+Nodes (6): countPhotos(), fetchVisitFull(), fetchVisits(), fetchVisitsDelta(), fetchVisitsProgressive(), VISIT_PHOTO_COLS
+
+### Community 212 - "toJSON"
+Cohesion: 0.20
+Nodes (10): getUnserializableMessage(), inspectDate(), inspectDate2(), isImmutable(), serializeCredentialCreationResponse(), serializeCredentialRequestResponse(), normalizeErrorMessage(), processError() (+2 more)
+
+### Community 213 - "iterableEquality"
+Cohesion: 0.27
+Nodes (9): hasIterator(), isImmutableList(), isImmutableOrderedKeyed(), isImmutableOrderedSet(), isImmutableRecord(), isImmutableUnorderedKeyed(), isImmutableUnorderedSet(), isObjectLiteral() (+1 more)
+
+### Community 214 - "src/lib/storage.js"
+Cohesion: 0.44
+Nodes (7): createVisit(), savePhoto(), presignAndPut(), uploadAllVisitPhotos(), uploadAttendancePhoto(), uploadOneVisitPhoto(), uploadVisitPhoto()
+
+### Community 215 - "printDiffOrStringify"
+Cohesion: 0.25
+Nodes (9): diffStrings(), diffStringsRaw(), getCommonAndChangedSubstrings(), getLabelPrinter(), getNewLineSymbol(), printDiffOrStringify(), printExpected(), printReceived() (+1 more)
+
+### Community 216 - "VisitDetailModal"
+Cohesion: 0.47
+Nodes (6): BengkelMap(), formatDistance(), haversineMeters(), OnSiteBadge(), VisitDetailModal(), VisitForm()
+
+### Community 217 - "useBackDismiss"
+Cohesion: 0.40
+Nodes (6): __ensureModalListener(), __lockBodyScroll(), MdDetailModal(), MDWelcomeModal(), PasskeyManagerModal(), useBackDismiss()
+
+### Community 218 - "useTabBackButton"
+Cohesion: 0.67
+Nodes (3): AdminView(), MDView(), useTabBackButton()
+
 ## Knowledge Gaps
-- **564 isolated node(s):** `RFC-6749`, `RED_PIN_ICON`, `BLUE_PIN_ICON`, `ID_MONTHS`, `INDONESIA_CENTER` (+559 more)
+- **586 isolated node(s):** `RFC-6749`, `RED_PIN_ICON`, `BLUE_PIN_ICON`, `ID_MONTHS`, `INDONESIA_CENTER` (+581 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -917,7 +992,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `"node_modules/@supabase/auth-js/dist/main/lib/helpers.js"()` connect `"node_modules/@supabase/auth-js/dist/main/lib/helpers.js"` to `.test.js`?**
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
-- **Why does `withGlobal()` connect `withGlobal` to `match`, `constructor`?**
+- **Why does `withGlobal()` connect `withGlobal` to `match`, `requireLib`, `constructor`?**
   _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Why does `"node_modules/@supabase/auth-js/dist/main/lib/base64url.js"()` connect `"node_modules/@supabase/auth-js/dist/main/lib/base64url.js"` to `.test.js`?**
   _High betweenness centrality (0.004) - this node is a cross-community bridge._
@@ -928,4 +1003,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `withGlobal()` (e.g. with `createClock()` and `install()`) actually correct?**
   _`withGlobal()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6749`, `RED_PIN_ICON`, `BLUE_PIN_ICON` to the rest of the system?**
-  _564 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _586 weakly-connected nodes found - possible documentation gaps or missing edges._
