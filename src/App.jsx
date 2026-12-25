@@ -3481,13 +3481,18 @@ function AdminView({ profile }) {
   };
 
   useEffect(() => { loadAll(); }, []);
+  // Ref, bukan state: listener visibilitychange di bawah didaftarkan sekali ([]),
+  // jadi state di closure-nya beku di nilai awal (false) -> tiap fokus tab memicu
+  // loadAll penuh. Itu penyebab egress habis (Des 2026).
+  const visitLoadCompleteRef = useRef(false);
+  visitLoadCompleteRef.current = visitLoadComplete;
   const refreshVisitsDelta = async () => {
-    if (!lastSyncRef.current || !visitLoadComplete) return loadAll(true);
+    if (!visitLoadCompleteRef.current) return; // load awal masih jalan / gagal (ada tombol retry)
+    if (!lastSyncRef.current) return loadAll(true);
     try {
       const delta = await api.fetchVisitsDelta({ since: lastSyncRef.current });
       if (!delta.length) return;
       bumpSync(delta);
-      setVisitLoadComplete(false);
       setVisits(previous => {
         const byId = new Map(previous.map(visit => [visit.id, visit]));
         for (const visit of delta) byId.set(visit.id, visit);
